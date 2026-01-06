@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TugasinYuk - Atur Kerjaanmu!</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Space+Grotesk:wght@500;700;900&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            /* Palette Biru Putih Cerah Ceria */
+            --primary-blue: #0047FF; /* Electric Blue */
+            --light-blue: #EDF2FF;
+            --white: #FFFFFF;
+            --black: #1a1a1a;
+            --border-width: 3px;
+            --shadow-offset: 6px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--white);
+            color: var(--black);
+            overflow-x: hidden;
+            /* Pattern grid halus biar gak sepi */
+            background-image: radial-gradient(var(--primary-blue) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+
+        h1, h2, h3, .btn-text {
+            font-family: 'Space Grotesk', sans-serif;
+        }
+
+        /* --- UI Elements --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn-cta {
+            display: inline-block;
+            background-color: var(--primary-blue);
+            color: var(--white);
+            text-decoration: none;
+            padding: 16px 32px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            border: var(--border-width) solid var(--black);
+            box-shadow: var(--shadow-offset) var(--shadow-offset) 0px var(--black);
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            border-radius: 12px;
+            cursor: pointer;
+        }
+
+        .btn-cta:hover {
+            transform: translate(-2px, -2px);
+            box-shadow: calc(var(--shadow-offset) + 2px) calc(var(--shadow-offset) + 2px) 0px var(--black);
+        }
+
+        .btn-cta:active {
+            transform: translate(2px, 2px);
+            box-shadow: 2px 2px 0px var(--black);
+        }
+
+        /* --- Header / Navbar --- */
+        header {
+            padding: 24px 0;
+            border-bottom: var(--border-width) solid var(--black);
+            background: var(--white);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-flex {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            text-transform: uppercase;
+            letter-spacing: -1px;
+            border: 2px solid var(--black);
+            padding: 4px 12px;
+            box-shadow: 4px 4px 0px var(--black);
+            background: #fff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 80px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            font-weight: 900;
+        }
+
+        .hero h1 span {
+            color: var(--primary-blue);
+            text-decoration: underline;
+            text-decoration-style: wavy;
+            text-decoration-thickness: 4px;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            max-width: 600px;
+            margin: 0 auto 40px;
+            font-weight: 500;
+            color: #444;
+        }
+
+        .badge-new {
+            display: inline-block;
+            background: #FFD600; /* Sedikit aksen kuning biar pop up */
+            border: 2px solid var(--black);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            transform: rotate(-2deg);
+        }
+
+        /* --- Marquee (Text jalan) --- */
+        .marquee-container {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 16px 0;
+            border-top: var(--border-width) solid var(--black);
+            border-bottom: var(--border-width) solid var(--black);
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 1.2rem;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* --- Features Section --- */
+        .features {
+            padding: 80px 0;
+            background: var(--light-blue);
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 60px;
+            font-weight: 800;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+        }
+
+        .feature-card {
+            background: var(--white);
+            border: var(--border-width) solid var(--black);
+            padding: 32px;
+            border-radius: 16px;
+            box-shadow: 8px 8px 0px var(--primary-blue);
+            transition: transform 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 12px;
+        }
+
+        /* --- Download Section --- */
+        .download-zone {
+            padding: 100px 0;
+            text-align: center;
+            background: var(--white);
+        }
+
+        .download-box {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 60px;
+            border-radius: 24px;
+            border: var(--border-width) solid var(--black);
+            box-shadow: 12px 12px 0px var(--black);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .download-box h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .hero p { font-size: 1.1rem; }
+            .download-box h2 { font-size: 2rem; }
+            .download-box { padding: 30px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container nav-flex">
+            <div class="logo">TugasinYuk</div>
+            <a href="tugasinyuk.apk" class="btn-cta" style="padding: 8px 20px; font-size: 0.9rem;">Download APK</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="badge-new">✨ Versi Terbaru Tersedia ✨</div>
+            <h1>Atur pekerjaanmu, <br><span>seefisien mungkin.</span></h1>
+            <p>Aplikasi produktivitas buat kamu yang ingin hidup lebih teratur, santai, dan tetap produktif tanpa rasa bersalah.</p>
+            
+            <a href="tugasinyuk.apk" class="btn-cta">
+                Yuk download sekarang juga 🚀
+            </a>
+            
+            <div style="margin-top: 40px; font-size: 0.9rem; opacity: 0.7;">
+                *Kompatibel untuk Android 10+
+            </div>
+        </div>
+    </section>
+
+    <div class="marquee-container">
+        <div class="marquee-content">
+            ANTIREBET ✦ NO MORE DRAMA ✦ TUGAS KELAR ✦ DEADLINE AMAN ✦ TUGASINYUK ✦ ANTIREBET ✦ NO MORE DRAMA ✦ TUGAS KELAR ✦ DEADLINE AMAN ✦ TUGASINYUK ✦
+        </div>
+    </div>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title">Kenapa Harus TugasinYuk?</h2>
+            
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">📝</div>
+                    <h3>To-Do List Mudah</h3>
+                    <p>Catat tugasmu sat-set, hapus yang udah kelar. Tampilan simpel bikin otak gak makin ruwet.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">⏰</div>
+                    <h3>Deadline Reminder</h3>
+                    <p>Notifikasi pengingat yang pas. Gak ada lagi cerita tugas numpuk H-1 karena lupa.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Koordinasi Tugas</h3>
+                    <p>Kerja kelompok atau tim jadi gampang. Pantau progress temen tanpa perlu bawel di chat.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="download-zone">
+        <div class="container">
+            <div class="download-box">
+                <h2>Udah siap produktif?</h2>
+                <p style="margin-bottom: 30px; font-size: 1.2rem;">Jangan tunda lagi, atur hidupmu mulai hari ini.</p>
+                <a href="tugasinyuk.apk" class="btn-cta" style="background: var(--white); color: var(--primary-blue); border-color: var(--white);">
+                    Yuk download sekarang juga 📥
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer style="padding: 40px; text-align: center; border-top: 3px solid #1a1a1a;">
+        <p style="font-weight: 600;">&copy; 2026 TugasinYuk. Dibuat oleh Kak Pawpaw</p>
+    </footer>
+
+</body>
+</html>
